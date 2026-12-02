@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuro-coolc"
+version = "2.1.0"
+description = "Three-phase sparse continual fine-tuning for PyTorch"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1.0"]
+
+[project.optional-dependencies]
+full = [
+    "transformers>=4.40.0",
+    "datasets>=2.18.0",
+    "accelerate>=0.28.0",
+    "bitsandbytes>=0.43.0",
+    "triton>=2.1.0; platform_system == 'Linux'",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["neuro_coolc*"]
+
+[tool.setuptools.package-data]
+neuro_coolc = ["csrc/*.cu"]
